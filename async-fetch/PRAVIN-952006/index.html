@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Card Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>GitHub Profile Card</h1>
+      <p class="subtitle">Search any GitHub username to fetch their live developer profile.</p>
+    </header>
+
+    <form id="search-form" class="search-form" novalidate>
+      <label for="username-input" class="sr-only">GitHub Username</label>
+      <input
+        type="text"
+        id="username-input"
+        name="username"
+        placeholder="Enter GitHub username (e.g. PRAVIN-952006)"
+        autocomplete="off"
+        spellcheck="false"
+        required
+      />
+      <button type="submit" id="search-btn">Search</button>
+    </form>
+
+    <section id="loading" class="status-card hidden" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-text">Fetching profile...</p>
+    </section>
+
+    <section id="error" class="status-card error-card hidden" role="alert">
+      <p class="error-title" id="error-title">Something went wrong</p>
+      <p class="error-message" id="error-message"></p>
+    </section>
+
+    <article id="profile-card" class="profile-card hidden" aria-live="polite">
+      <div class="profile-top">
+        <img id="avatar" class="avatar" src="" alt="GitHub user avatar" />
+        <div class="identity">
+          <h2 id="display-name"></h2>
+          <p id="username-handle" class="handle"></p>
+        </div>
+      </div>
+
+      <p id="bio" class="bio"></p>
+
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-value" id="repos-count">0</span>
+          <span class="stat-label">Public Repos</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="followers-count">0</span>
+          <span class="stat-label">Followers</span>
+        </div>
+      </div>
+
+      <a
+        id="profile-link"
+        class="profile-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View GitHub Profile ↗
+      </a>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
